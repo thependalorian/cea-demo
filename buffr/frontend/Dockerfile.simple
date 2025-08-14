@@ -1,0 +1,17 @@
+# Simple frontend Dockerfile - serves pre-built static files
+FROM nginx:alpine
+
+# Copy nginx configuration
+COPY nginx.conf /etc/nginx/nginx.conf
+
+# Copy built application (will be mounted as volume)
+COPY dist /usr/share/nginx/html
+
+# Create nginx cache and run directories
+RUN mkdir -p /var/cache/nginx /var/run/nginx
+
+# Expose port
+EXPOSE 8080
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]
